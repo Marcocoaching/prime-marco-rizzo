@@ -97,7 +97,6 @@ const COACHING_PLANS = [
     featured: false,
   },
 ];
-
 const TRAINING_SERIES = [
   {
     id: 'hypertrophy-6',
@@ -106,10 +105,9 @@ const TRAINING_SERIES = [
     focus: 'Ipertrofia & Densità Muscolare',
     description:
       'Protocollo ad alta efficienza costruito per massimizzare la tensione meccanica, gestire la fatica sistemica e sbloccare nuovi livelli di crescita.',
-    image:'./hypertrophy-6.jpg'
-      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80',
+    image: './hypertrophy-6.jpg',
     fallback:
-      'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80',
   },
   {
     id: 'glute-development',
