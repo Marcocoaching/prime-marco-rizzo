@@ -106,7 +106,7 @@ const TRAINING_SERIES = [
     focus: 'Ipertrofia & Densità Muscolare',
     description:
       'Protocollo ad alta efficienza costruito per massimizzare la tensione meccanica, gestire la fatica sistemica e sbloccare nuovi livelli di crescita.',
-    image:
+    image:'./hypertrophy-6.jpg'
       'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80',
     fallback:
       'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=80',
