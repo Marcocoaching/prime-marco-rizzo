@@ -258,7 +258,7 @@ function LegalModal({ activeTab, setActiveTab }) {
               PRIME
             </span>
             <span className="text-xs uppercase tracking-[0.2em] text-zinc-400">
-              • Tutela Legale &amp; Trasparenza
+- Tutela Legale &amp; Trasparenza
             </span>
           </div>
           <button
@@ -392,7 +392,7 @@ function LegalModal({ activeTab, setActiveTab }) {
               <div className="space-y-4">
                 <div>
                   <h4 className="font-bold text-white">
-                    1. Assenza di Cookie di Profilazione e Tracciamento
+1. Assenza di Cookie di Profilazione e Tracciamento
                   </h4>
                   <p className="mt-1">
                     Questo sito web <strong className="text-white">non installa né utilizza</strong>{' '}
@@ -443,7 +443,7 @@ function LegalModal({ activeTab, setActiveTab }) {
               <div className="space-y-4">
                 <div>
                   <h4 className="font-bold text-white">
-                    1. Natura Chinesiologica e Assenza di Prestazioni Sanitarie
+1. Natura Chinesiologica e Assenza di Prestazioni Sanitarie
                   </h4>
                   <p className="mt-1">
                     I percorsi <strong className="text-white">PRIME</strong> e i protocolli{' '}
@@ -461,7 +461,7 @@ function LegalModal({ activeTab, setActiveTab }) {
 
                 <div>
                   <h4 className="font-bold text-white">
-                    2. Idoneità Medico-Sportiva e Responsabilità dell’Utente
+2. Idoneità Medico-Sportiva e Responsabilità dell’Utente
                   </h4>
                   <p className="mt-1">
                     Prima di intraprendere qualsiasi programma di esercizio fisico, l’utente è tenuto
@@ -475,7 +475,7 @@ function LegalModal({ activeTab, setActiveTab }) {
 
                 <div>
                   <h4 className="font-bold text-white">
-                    3. Distinzione Professionale sull’Ambito Nutrizionale
+3. Distinzione Professionale sull’Ambito Nutrizionale
                   </h4>
                   <p className="mt-1">
                     Marco Rizzo si occupa esclusivamente della programmazione dell’allenamento e
@@ -491,7 +491,7 @@ function LegalModal({ activeTab, setActiveTab }) {
 
                 <div>
                   <h4 className="font-bold text-white">
-                    4. Variabilità dei Risultati (Sezione Prima e Dopo)
+4. Variabilità dei Risultati (Sezione Prima e Dopo)
                   </h4>
                   <p className="mt-1">
                     Le trasformazioni e i casi mostrati nella sezione <em>Prima e Dopo</em>{' '}
@@ -505,7 +505,7 @@ function LegalModal({ activeTab, setActiveTab }) {
 
                 <div>
                   <h4 className="font-bold text-white">
-                    5. Proprietà Intellettuale e Divieto di Diffusione
+5. Proprietà Intellettuale e Divieto di Diffusione
                   </h4>
                   <p className="mt-1">
                     Il marchio <strong className="text-white">PRIME</strong>, i testi, le immagini,
@@ -535,12 +535,78 @@ function LegalModal({ activeTab, setActiveTab }) {
   );
 }
 
+function CookieBanner({ choice, onDecision, onOpenPolicy }) {
+  if (choice) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-live="polite"
+      aria-label="Avviso sui cookie"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-2xl border border-white/15 bg-[#111114]/95 p-5 text-white shadow-2xl backdrop-blur-xl sm:p-6"
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <p className="font-bold uppercase tracking-wider text-white">
+            Avviso Cookie &amp; Preferenze
+          </p>
+          <p>
+            Questo sito utilizza strumenti tecnici necessari al funzionamento e link esterni
+            (WhatsApp / Instagram). Consulta la{' '}
+            <button
+              type="button"
+              onClick={onOpenPolicy}
+              className="font-semibold text-[#FF5500] underline hover:text-[#ff6a1f]"
+            >
+              Cookie Policy
+            </button>{' '}
+            per maggiori dettagli.
+          </p>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => onDecision('essential')}
+            className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-200 transition hover:border-white/30 hover:text-white"
+          >
+            Solo necessari
+          </button>
+          <button
+            type="button"
+            onClick={() => onDecision('accepted')}
+            className="rounded-xl bg-[#FF5500] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#ff6a1f]"
+          >
+            Accetta
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PrimeMarcoRizzo() {
   const [entered, setEntered] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [legalTab, setLegalTab] = useState(null);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [cookieChoice, setCookieChoice] = useState(() => {
+    try {
+      return localStorage.getItem('prime_cookie_consent') || '';
+    } catch {
+      return '';
+    }
+  });
+
+  const handleCookieDecision = (choice) => {
+    setCookieChoice(choice);
+    try {
+      localStorage.setItem('prime_cookie_consent', choice);
+    } catch {
+      // Ignora errori di storage in modalità restrittiva
+    }
+  };
 
   const [bookingForm, setBookingForm] = useState({
     mode: 'Video Call',
@@ -656,6 +722,11 @@ export default function PrimeMarcoRizzo() {
         </footer>
 
         <LegalModal activeTab={legalTab} setActiveTab={setLegalTab} />
+        <CookieBanner
+          choice={cookieChoice}
+          onDecision={handleCookieDecision}
+          onOpenPolicy={() => setLegalTab('cookie')}
+        />
       </div>
     );
   }
@@ -1435,6 +1506,11 @@ export default function PrimeMarcoRizzo() {
       </footer>
 
       <LegalModal activeTab={legalTab} setActiveTab={setLegalTab} />
+      <CookieBanner
+        choice={cookieChoice}
+        onDecision={handleCookieDecision}
+        onOpenPolicy={() => setLegalTab('cookie')}
+      />
     </div>
   );
 }
